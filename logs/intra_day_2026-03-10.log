@@ -1,0 +1,1826 @@
+2026-03-10 09:04:33.432 | INFO     | __main__:<module>:11 - === A股日内波动捕捉框架 V1.0 压力测试启动（10次全流程模拟） ===
+2026-03-10 09:04:33.436 | INFO     | __main__:<module>:12 - 目标股票: sh600519，初始持仓: 100000股
+2026-03-10 09:04:33.436 | INFO     | __main__:<module>:15 - --- 第 1/10 次模拟开始 ---
+2026-03-10 09:04:33.438 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:04:33.438 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:04:33.439 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:04:33.440 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:04:39.995 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:04:39.996 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:04:40.071 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:04:40.072 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:04:40.073 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:04:40.073 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.119 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:04:40.120 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:04:40.121 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:04:40.122 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.160 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:04:40.161 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:40.162 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:40.163 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.260 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:04:40.262 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:40.262 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:40.263 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.283 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:04:40.284 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:04:40.285 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:04:40.287 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.315 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:04:40.316 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:04:40.317 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:04:40.318 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.360 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:04:40.361 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:40.362 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:40.363 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.389 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:04:40.390 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:04:40.391 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:04:40.391 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.445 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:04:40.446 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:04:40.447 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:04:40.448 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.456 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:04:40.457 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:04:40.457 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:04:40.458 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.535 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:04:40.536 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:04:40.537 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:04:40.538 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.572 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:04:40.573 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:04:40.574 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:04:40.574 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.613 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:04:40.614 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:04:40.615 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:04:40.616 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.664 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:04:40.665 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:04:40.665 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:04:40.666 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.713 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:04:40.714 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:04:40.715 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:04:40.716 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:40.717 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:04:40.718 | INFO     | __main__:<module>:39 - 第 1/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:04:40.718 | INFO     | __main__:<module>:15 - --- 第 2/10 次模拟开始 ---
+2026-03-10 09:04:40.719 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:04:40.720 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:04:40.721 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:04:40.721 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:04:46.118 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:04:46.119 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:04:46.197 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:04:46.198 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:04:46.199 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:04:46.200 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.245 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:04:46.246 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:04:46.248 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:04:46.248 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.287 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:04:46.288 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:46.290 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:46.290 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.379 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:04:46.380 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:46.381 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:46.382 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.402 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:04:46.403 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:04:46.404 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:04:46.405 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.437 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:04:46.438 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:04:46.439 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:04:46.440 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.488 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:04:46.489 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:46.490 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:46.490 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.518 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:04:46.519 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:04:46.520 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:04:46.520 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.586 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:04:46.587 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:04:46.588 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:04:46.589 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.600 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:04:46.601 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:04:46.602 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:04:46.603 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.690 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:04:46.691 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:04:46.691 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:04:46.692 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.747 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:04:46.748 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:04:46.749 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:04:46.750 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.798 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:04:46.799 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:04:46.800 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:04:46.801 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.854 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:04:46.855 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:04:46.856 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:04:46.857 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.924 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:04:46.924 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:04:46.925 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:04:46.926 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:46.926 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:04:46.927 | INFO     | __main__:<module>:39 - 第 2/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:04:46.927 | INFO     | __main__:<module>:15 - --- 第 3/10 次模拟开始 ---
+2026-03-10 09:04:46.929 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:04:46.929 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:04:46.930 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:04:46.931 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:04:52.468 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:04:52.470 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:04:52.559 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:04:52.561 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:04:52.561 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:04:52.562 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.606 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:04:52.607 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:04:52.608 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:04:52.608 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.654 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:04:52.655 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:52.656 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:52.657 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.767 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:04:52.768 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:52.769 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:52.770 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.789 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:04:52.790 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:04:52.791 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:04:52.791 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.820 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:04:52.821 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:04:52.823 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:04:52.823 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.872 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:04:52.873 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:52.874 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:52.874 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.899 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:04:52.900 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:04:52.901 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:04:52.902 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.963 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:04:52.964 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:04:52.965 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:04:52.966 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:52.975 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:04:52.976 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:04:52.976 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:04:52.977 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:53.063 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:04:53.064 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:04:53.065 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:04:53.065 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:53.113 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:04:53.114 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:04:53.115 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:04:53.115 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:53.164 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:04:53.165 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:04:53.166 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:04:53.166 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:53.223 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:04:53.224 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:04:53.225 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:04:53.225 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:53.268 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:04:53.269 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:04:53.270 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:04:53.270 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:53.272 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:04:53.273 | INFO     | __main__:<module>:39 - 第 3/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:04:53.273 | INFO     | __main__:<module>:15 - --- 第 4/10 次模拟开始 ---
+2026-03-10 09:04:53.274 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:04:53.275 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:04:53.276 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:04:53.276 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:04:58.791 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:04:58.792 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:04:58.822 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:04:58.822 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:04:58.822 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:04:58.823 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.834 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:04:58.835 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:04:58.835 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:04:58.836 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.847 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:04:58.847 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:58.847 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:58.847 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.875 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:04:58.875 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:58.876 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:58.876 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.880 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:04:58.881 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:04:58.881 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:04:58.882 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.890 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:04:58.890 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:04:58.891 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:04:58.891 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.901 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:04:58.902 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:04:58.902 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:04:58.902 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.907 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:04:58.908 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:04:58.909 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:04:58.909 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.934 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:04:58.935 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:04:58.935 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:04:58.936 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:58.940 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:04:58.940 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:04:58.940 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:04:58.941 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:59.003 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:04:59.004 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:04:59.004 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:04:59.005 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:59.030 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:04:59.032 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:04:59.033 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:04:59.033 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:59.063 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:04:59.063 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:04:59.064 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:04:59.065 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:59.090 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:04:59.092 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:04:59.092 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:04:59.092 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:59.116 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:04:59.116 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:04:59.116 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:04:59.117 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:04:59.117 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:04:59.117 | INFO     | __main__:<module>:39 - 第 4/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:04:59.119 | INFO     | __main__:<module>:15 - --- 第 5/10 次模拟开始 ---
+2026-03-10 09:04:59.120 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:04:59.120 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:04:59.120 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:04:59.121 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:05:02.196 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:05:02.197 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:05:02.240 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:05:02.241 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:05:02.242 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:05:02.242 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.267 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:05:02.268 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:05:02.268 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:05:02.269 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.291 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:05:02.292 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:02.293 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:02.293 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.342 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:05:02.343 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:02.343 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:02.344 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.355 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:05:02.356 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:05:02.357 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:05:02.357 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.373 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:02.374 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:05:02.374 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:05:02.375 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.395 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:05:02.396 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:02.396 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:02.397 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.410 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:05:02.411 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:05:02.412 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:05:02.412 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.432 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:02.433 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:05:02.433 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:05:02.434 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.437 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:05:02.438 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:05:02.438 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:05:02.438 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.455 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:05:02.456 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:05:02.457 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:05:02.457 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.471 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:05:02.472 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:05:02.472 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:05:02.473 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.491 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:05:02.492 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:05:02.492 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:05:02.492 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.517 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:05:02.517 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:05:02.518 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:05:02.519 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.539 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:05:02.540 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:05:02.541 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:05:02.541 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:02.542 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:05:02.543 | INFO     | __main__:<module>:39 - 第 5/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:05:02.543 | INFO     | __main__:<module>:15 - --- 第 6/10 次模拟开始 ---
+2026-03-10 09:05:02.544 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:05:02.545 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:05:02.545 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:05:02.546 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:05:05.246 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:05:05.247 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:05:05.274 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:05:05.275 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:05:05.275 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:05:05.275 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.288 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:05:05.289 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:05:05.290 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:05:05.290 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.311 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:05:05.312 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:05.313 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:05.313 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.372 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:05:05.373 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:05.373 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:05.374 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.385 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:05:05.386 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:05:05.386 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:05:05.387 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.403 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:05.404 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:05:05.405 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:05:05.405 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.428 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:05:05.429 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:05.429 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:05.429 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.446 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:05:05.447 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:05:05.448 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:05:05.448 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.482 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:05.483 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:05:05.484 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:05:05.485 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.490 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:05:05.490 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:05:05.491 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:05:05.491 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.553 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:05:05.553 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:05:05.554 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:05:05.555 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.590 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:05:05.591 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:05:05.591 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:05:05.592 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.616 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:05:05.617 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:05:05.617 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:05:05.618 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.644 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:05:05.645 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:05:05.645 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:05:05.645 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.673 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:05:05.674 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:05:05.674 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:05:05.675 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:05.676 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:05:05.676 | INFO     | __main__:<module>:39 - 第 6/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:05:05.677 | INFO     | __main__:<module>:15 - --- 第 7/10 次模拟开始 ---
+2026-03-10 09:05:05.677 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:05:05.678 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:05:05.678 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:05:05.679 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:05:08.433 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:05:08.434 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:05:08.465 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:05:08.465 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:05:08.466 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:05:08.466 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.488 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:05:08.489 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:05:08.489 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:05:08.490 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.507 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:05:08.508 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:08.508 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:08.508 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.543 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:05:08.543 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:08.544 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:08.544 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.552 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:05:08.552 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:05:08.552 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:05:08.552 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.558 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:08.559 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:05:08.559 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:05:08.559 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.573 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:05:08.574 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:08.574 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:08.574 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.584 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:05:08.584 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:05:08.585 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:05:08.585 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.605 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:08.605 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:05:08.606 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:05:08.606 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.609 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:05:08.609 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:05:08.609 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:05:08.609 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.652 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:05:08.653 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:05:08.653 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:05:08.654 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.678 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:05:08.679 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:05:08.680 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:05:08.682 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.707 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:05:08.708 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:05:08.708 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:05:08.708 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.735 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:05:08.735 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:05:08.736 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:05:08.736 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.753 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:05:08.754 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:05:08.754 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:05:08.755 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:08.755 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:05:08.756 | INFO     | __main__:<module>:39 - 第 7/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:05:08.757 | INFO     | __main__:<module>:15 - --- 第 8/10 次模拟开始 ---
+2026-03-10 09:05:08.757 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:05:08.758 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:05:08.758 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:05:08.758 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:05:13.689 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:05:13.690 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:05:13.759 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:05:13.760 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:05:13.761 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:05:13.761 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:13.801 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:05:13.802 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:05:13.803 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:05:13.803 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:13.845 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:05:13.846 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:13.847 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:13.847 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:13.935 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:05:13.936 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:13.937 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:13.938 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:13.954 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:05:13.955 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:05:13.955 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:05:13.956 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:13.980 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:13.980 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:05:13.981 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:05:13.982 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.022 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:05:14.023 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:14.023 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:14.023 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.050 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:05:14.051 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:05:14.051 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:05:14.052 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.107 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:14.108 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:05:14.109 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:05:14.110 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.119 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:05:14.120 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:05:14.121 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:05:14.121 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.197 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:05:14.198 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:05:14.199 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:05:14.200 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.240 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:05:14.241 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:05:14.242 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:05:14.243 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.278 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:05:14.279 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:05:14.280 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:05:14.281 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.323 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:05:14.324 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:05:14.325 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:05:14.326 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.367 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:05:14.368 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:05:14.369 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:05:14.370 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:14.371 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:05:14.371 | INFO     | __main__:<module>:39 - 第 8/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:05:14.372 | INFO     | __main__:<module>:15 - --- 第 9/10 次模拟开始 ---
+2026-03-10 09:05:14.374 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:05:14.374 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:05:14.375 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:05:14.376 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:05:19.878 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:05:19.879 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:05:19.949 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:05:19.950 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:05:19.951 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:05:19.952 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:19.994 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:05:19.995 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:05:19.996 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:05:19.996 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.036 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:05:20.038 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:20.039 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:20.039 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.131 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:05:20.132 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:20.133 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:20.134 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.149 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:05:20.150 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:05:20.151 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:05:20.151 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.172 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:20.173 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:05:20.174 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:05:20.175 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.217 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:05:20.218 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:20.219 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:20.219 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.245 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:05:20.246 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:05:20.247 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:05:20.248 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.298 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:20.299 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:05:20.300 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:05:20.301 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.309 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:05:20.309 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:05:20.310 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:05:20.311 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.385 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:05:20.387 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:05:20.387 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:05:20.388 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.429 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:05:20.430 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:05:20.431 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:05:20.432 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.472 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:05:20.473 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:05:20.474 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:05:20.474 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.517 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:05:20.518 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:05:20.519 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:05:20.520 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.559 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:05:20.560 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:05:20.561 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:05:20.562 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:20.562 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:05:20.564 | INFO     | __main__:<module>:39 - 第 9/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:05:20.565 | INFO     | __main__:<module>:15 - --- 第 10/10 次模拟开始 ---
+2026-03-10 09:05:20.566 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:05:20.569 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:05:20.569 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:05:20.570 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:05:26.067 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-09 15:00:00
+2026-03-10 09:05:26.068 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:05:26.136 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1399.98 > 上轨（冷却通过）
+2026-03-10 09:05:26.137 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 09:05:26.138 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 09:05:26.139 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.177 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.95 > 上轨（冷却通过）
+2026-03-10 09:05:26.178 | INFO     | position_manager:sell:26 - 执行卖出 5640股，当前持仓: 88360，待回补: 11640，交易次数: 2
+2026-03-10 09:05:26.179 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-10 09:05:26.179 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.217 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.88 > 上轨（冷却通过）
+2026-03-10 09:05:26.218 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:26.218 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:26.219 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.311 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.77 > 上轨（冷却通过）
+2026-03-10 09:05:26.312 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:26.313 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:26.314 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.380 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.45 < 下轨（冷却通过）
+2026-03-10 09:05:26.381 | INFO     | position_manager:buy_back:38 - 执行买回 4656股，当前持仓: 93016，剩余待回补: 6984，交易次数: 3
+2026-03-10 09:05:26.383 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4656股
+2026-03-10 09:05:26.384 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.408 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:26.409 | INFO     | position_manager:sell:26 - 执行卖出 5581股，当前持仓: 87435，待回补: 12565，交易次数: 4
+2026-03-10 09:05:26.410 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5581股
+2026-03-10 09:05:26.411 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.451 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 09:05:26.452 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 09:05:26.453 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 09:05:26.453 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.479 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 09:05:26.480 | INFO     | position_manager:buy_back:38 - 执行买回 5026股，当前持仓: 92461，剩余待回补: 7539，交易次数: 5
+2026-03-10 09:05:26.480 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5026股
+2026-03-10 09:05:26.481 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.535 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.00 > 上轨（冷却通过）
+2026-03-10 09:05:26.537 | INFO     | position_manager:sell:26 - 执行卖出 5548股，当前持仓: 86913，待回补: 13087，交易次数: 6
+2026-03-10 09:05:26.537 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5548股
+2026-03-10 09:05:26.538 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.546 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.65 < 下轨（冷却通过）
+2026-03-10 09:05:26.547 | INFO     | position_manager:buy_back:38 - 执行买回 5235股，当前持仓: 92148，剩余待回补: 7852，交易次数: 7
+2026-03-10 09:05:26.548 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5235股
+2026-03-10 09:05:26.549 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.628 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.28 < 下轨（冷却通过）
+2026-03-10 09:05:26.630 | INFO     | position_manager:buy_back:38 - 执行买回 3141股，当前持仓: 95289，剩余待回补: 4711，交易次数: 8
+2026-03-10 09:05:26.631 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3141股
+2026-03-10 09:05:26.631 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.672 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.29 < 下轨（冷却通过）
+2026-03-10 09:05:26.672 | INFO     | position_manager:buy_back:38 - 执行买回 1884股，当前持仓: 97173，剩余待回补: 2827，交易次数: 9
+2026-03-10 09:05:26.674 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1884股
+2026-03-10 09:05:26.674 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.715 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.07 < 下轨（冷却通过）
+2026-03-10 09:05:26.716 | INFO     | position_manager:buy_back:38 - 执行买回 1131股，当前持仓: 98304，剩余待回补: 1696，交易次数: 10
+2026-03-10 09:05:26.717 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1131股
+2026-03-10 09:05:26.717 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.766 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.06 < 下轨（冷却通过）
+2026-03-10 09:05:26.767 | INFO     | position_manager:buy_back:38 - 执行买回 678股，当前持仓: 98982，剩余待回补: 1018，交易次数: 11
+2026-03-10 09:05:26.768 | INFO     | order_executor:execute_order:18 - 订单执行：买回 678股
+2026-03-10 09:05:26.769 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.810 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1397.00 < 下轨（冷却通过）
+2026-03-10 09:05:26.811 | INFO     | position_manager:buy_back:38 - 执行买回 407股，当前持仓: 99389，剩余待回补: 611，交易次数: 12
+2026-03-10 09:05:26.812 | INFO     | order_executor:execute_order:18 - 订单执行：买回 407股
+2026-03-10 09:05:26.813 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 09:05:26.814 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】611股全部买回，净持仓恢复至 100000股
+2026-03-10 09:05:26.814 | INFO     | __main__:<module>:39 - 第 10/10 次模拟完成 | 最终净持仓: 100000 | 交易次数: 12 | 合规: True
+2026-03-10 09:05:26.816 | INFO     | __main__:<module>:41 - === 压力测试全部通过 ===
+框架在10次独立模拟中净持仓100%恢复初始值，持仓保护、冷却机制、整数股规则全部生效。
+可安全进入实时框架测试。
+2026-03-10 09:51:04.540 | INFO     | __main__:__init__:14 - === A股日内波动捕捉框架 V1.0 最终版启动 ===
+2026-03-10 09:51:04.541 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-10 09:51:04.541 | INFO     | position_manager:__init__:10 - 仓位管理器初始化（修复版），初始持仓: 100000股
+2026-03-10 09:51:04.542 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-10 09:51:04.542 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-10 09:51:04.542 | INFO     | __main__:__init__:21 - 目标股票: sh600519，初始持仓: 100000股
+2026-03-10 09:51:04.543 | INFO     | __main__:<module>:50 - 框架实时调度已启动（交易时间自动运行）
+2026-03-10 09:51:04.543 | INFO     | __main__:<module>:51 - 按 Ctrl+C 退出。建议交易日9:25后启动。
+2026-03-10 09:52:07.919 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 09:52:00
+2026-03-10 09:52:07.920 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:52:07.928 | INFO     | __main__:trading_job:34 - [09:52] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 09:53:11.837 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 09:53:00
+2026-03-10 09:53:11.837 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:53:11.843 | INFO     | __main__:trading_job:34 - [09:53] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 09:54:14.532 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 09:54:00
+2026-03-10 09:54:14.533 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:54:14.539 | INFO     | __main__:trading_job:34 - [09:54] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 09:55:18.816 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 09:55:00
+2026-03-10 09:55:18.817 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:55:18.839 | INFO     | __main__:trading_job:34 - [09:55] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 09:56:21.468 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 09:56:00
+2026-03-10 09:56:21.469 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:56:21.472 | INFO     | __main__:trading_job:34 - [09:56] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 09:57:24.561 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 09:57:00
+2026-03-10 09:57:24.562 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:57:24.567 | INFO     | __main__:trading_job:34 - [09:57] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 09:58:27.100 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 09:59:00
+2026-03-10 09:58:27.101 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:58:27.106 | INFO     | __main__:trading_job:34 - [09:58] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 09:59:30.949 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:00:00
+2026-03-10 09:59:30.950 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 09:59:30.957 | INFO     | __main__:trading_job:34 - [09:59] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:00:33.758 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:01:00
+2026-03-10 10:00:33.759 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:00:33.763 | INFO     | __main__:trading_job:34 - [10:00] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:01:36.507 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:02:00
+2026-03-10 10:01:36.507 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:01:36.511 | INFO     | __main__:trading_job:34 - [10:01] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:02:39.348 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:03:00
+2026-03-10 10:02:39.349 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:02:39.355 | INFO     | __main__:trading_job:34 - [10:02] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:03:41.937 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:04:00
+2026-03-10 10:03:41.938 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:03:41.943 | INFO     | __main__:trading_job:34 - [10:03] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:04:44.909 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:05:00
+2026-03-10 10:04:44.910 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:04:44.916 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1404.12 < 下轨（冷却通过）
+2026-03-10 10:04:44.916 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 10:04:44.917 | INFO     | __main__:trading_job:34 - [10:04] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:05:48.326 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:06:00
+2026-03-10 10:05:48.326 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:05:48.330 | INFO     | __main__:trading_job:34 - [10:05] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:06:51.124 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:07:00
+2026-03-10 10:06:51.125 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:06:51.131 | INFO     | __main__:trading_job:34 - [10:06] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:07:53.910 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:08:00
+2026-03-10 10:07:53.910 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:07:53.918 | INFO     | __main__:trading_job:34 - [10:07] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:08:57.517 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:09:00
+2026-03-10 10:08:57.518 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:08:57.525 | INFO     | __main__:trading_job:34 - [10:08] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:10:00.239 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:10:00
+2026-03-10 10:10:00.239 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:10:00.242 | INFO     | __main__:trading_job:34 - [10:10] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:11:02.833 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:11:00
+2026-03-10 10:11:02.833 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:11:02.840 | INFO     | __main__:trading_job:34 - [10:11] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:12:06.518 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:12:00
+2026-03-10 10:12:06.518 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:12:06.523 | INFO     | __main__:trading_job:34 - [10:12] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:13:09.165 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:13:00
+2026-03-10 10:13:09.166 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:13:09.171 | INFO     | __main__:trading_job:34 - [10:13] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:14:11.912 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:14:00
+2026-03-10 10:14:11.913 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:14:11.919 | INFO     | __main__:trading_job:34 - [10:14] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:15:15.555 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:15:00
+2026-03-10 10:15:15.555 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:15:15.560 | INFO     | __main__:trading_job:34 - [10:15] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:16:19.290 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:16:00
+2026-03-10 10:16:19.291 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:16:19.298 | INFO     | __main__:trading_job:34 - [10:16] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:17:22.164 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:18:00
+2026-03-10 10:17:22.164 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:17:22.169 | INFO     | __main__:trading_job:34 - [10:17] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:18:24.993 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:19:00
+2026-03-10 10:18:24.994 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:18:24.999 | INFO     | __main__:trading_job:34 - [10:18] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:19:28.504 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:20:00
+2026-03-10 10:19:28.505 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:19:28.510 | INFO     | __main__:trading_job:34 - [10:19] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:20:31.909 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:21:00
+2026-03-10 10:20:31.910 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:20:31.916 | INFO     | __main__:trading_job:34 - [10:20] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:21:34.867 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:22:00
+2026-03-10 10:21:34.868 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:21:34.872 | INFO     | __main__:trading_job:34 - [10:21] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:22:37.418 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:23:00
+2026-03-10 10:22:37.418 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:22:37.422 | INFO     | __main__:trading_job:34 - [10:22] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:23:39.935 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:24:00
+2026-03-10 10:23:39.936 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:23:39.940 | INFO     | __main__:trading_job:34 - [10:23] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:24:42.970 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:25:00
+2026-03-10 10:24:42.971 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:24:42.977 | INFO     | __main__:trading_job:34 - [10:24] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:25:46.204 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:26:00
+2026-03-10 10:25:46.205 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:25:46.211 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.17 < 下轨（冷却通过）
+2026-03-10 10:25:46.211 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 10:25:46.212 | INFO     | __main__:trading_job:34 - [10:25] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:26:49.517 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:27:00
+2026-03-10 10:26:49.518 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:26:49.524 | INFO     | __main__:trading_job:34 - [10:26] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:27:53.900 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:28:00
+2026-03-10 10:27:53.901 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:27:53.906 | INFO     | __main__:trading_job:34 - [10:27] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:28:56.981 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:29:00
+2026-03-10 10:28:56.981 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:28:56.988 | INFO     | __main__:trading_job:34 - [10:28] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:29:59.939 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:30:00
+2026-03-10 10:29:59.940 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:29:59.947 | INFO     | __main__:trading_job:34 - [10:29] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:31:03.448 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:31:00
+2026-03-10 10:31:03.451 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:31:03.494 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.74 < 下轨（冷却通过）
+2026-03-10 10:31:03.501 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 10:31:03.507 | INFO     | __main__:trading_job:34 - [10:31] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:32:06.287 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:32:00
+2026-03-10 10:32:06.287 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:32:06.290 | INFO     | __main__:trading_job:34 - [10:32] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:33:09.390 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:33:00
+2026-03-10 10:33:09.390 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:33:09.396 | INFO     | __main__:trading_job:34 - [10:33] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:34:12.854 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:34:00
+2026-03-10 10:34:12.854 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:34:12.860 | INFO     | __main__:trading_job:34 - [10:34] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:35:15.860 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:35:00
+2026-03-10 10:35:15.861 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:35:15.867 | INFO     | __main__:trading_job:34 - [10:35] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:36:18.508 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:36:00
+2026-03-10 10:36:18.508 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:36:18.514 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.22 < 下轨（冷却通过）
+2026-03-10 10:36:18.515 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 10:36:18.516 | INFO     | __main__:trading_job:34 - [10:36] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:37:21.311 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:37:00
+2026-03-10 10:37:21.312 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:37:21.320 | INFO     | __main__:trading_job:34 - [10:37] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:38:23.822 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:38:00
+2026-03-10 10:38:23.823 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:38:23.827 | INFO     | __main__:trading_job:34 - [10:38] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:39:26.525 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:39:00
+2026-03-10 10:39:26.526 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:39:26.529 | INFO     | __main__:trading_job:34 - [10:39] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:40:29.487 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:41:00
+2026-03-10 10:40:29.487 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:40:29.492 | INFO     | __main__:trading_job:34 - [10:40] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:41:32.204 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:42:00
+2026-03-10 10:41:32.204 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:41:32.208 | INFO     | __main__:trading_job:34 - [10:41] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:42:34.856 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:43:00
+2026-03-10 10:42:34.856 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:42:34.863 | INFO     | __main__:trading_job:34 - [10:42] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-10 10:43:37.497 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:44:00
+2026-03-10 10:43:37.498 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:43:37.504 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1402.00 > 上轨（冷却通过）
+2026-03-10 10:43:37.505 | INFO     | position_manager:sell:26 - 执行卖出 6000股，当前持仓: 94000，待回补: 6000，交易次数: 1
+2026-03-10 10:43:37.505 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-10 10:43:37.506 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 10:43:37.507 | INFO     | __main__:trading_job:34 - [10:43] 信号: SELL | 持仓: 94000 | 待回补: 6000 | 交易次数: 1
+2026-03-10 10:44:40.100 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:45:00
+2026-03-10 10:44:40.100 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:44:40.104 | INFO     | __main__:trading_job:34 - [10:44] 信号: HOLD | 持仓: 94000 | 待回补: 6000 | 交易次数: 1
+2026-03-10 10:45:43.078 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:46:00
+2026-03-10 10:45:43.078 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:45:43.083 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.00 < 下轨（冷却通过）
+2026-03-10 10:45:43.083 | INFO     | position_manager:buy_back:38 - 执行买回 2400股，当前持仓: 96400，剩余待回补: 3600，交易次数: 2
+2026-03-10 10:45:43.084 | INFO     | order_executor:execute_order:18 - 订单执行：买回 2400股
+2026-03-10 10:45:43.084 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 10:45:43.085 | INFO     | __main__:trading_job:34 - [10:45] 信号: BUY_BACK | 持仓: 96400 | 待回补: 3600 | 交易次数: 2
+2026-03-10 10:46:47.175 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:47:00
+2026-03-10 10:46:47.175 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:46:47.180 | INFO     | __main__:trading_job:34 - [10:46] 信号: HOLD | 持仓: 96400 | 待回补: 3600 | 交易次数: 2
+2026-03-10 10:47:49.982 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:48:00
+2026-03-10 10:47:49.982 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:47:49.986 | INFO     | __main__:trading_job:34 - [10:47] 信号: HOLD | 持仓: 96400 | 待回补: 3600 | 交易次数: 2
+2026-03-10 10:48:53.054 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:49:00
+2026-03-10 10:48:53.055 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:48:53.061 | INFO     | __main__:trading_job:34 - [10:48] 信号: HOLD | 持仓: 96400 | 待回补: 3600 | 交易次数: 2
+2026-03-10 10:49:56.174 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:50:00
+2026-03-10 10:49:56.174 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:49:56.179 | INFO     | __main__:trading_job:34 - [10:49] 信号: HOLD | 持仓: 96400 | 待回补: 3600 | 交易次数: 2
+2026-03-10 10:50:59.230 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:51:00
+2026-03-10 10:50:59.231 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:50:59.236 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1398.03 < 下轨（冷却通过）
+2026-03-10 10:50:59.237 | INFO     | position_manager:buy_back:38 - 执行买回 1440股，当前持仓: 97840，剩余待回补: 2160，交易次数: 3
+2026-03-10 10:50:59.237 | INFO     | order_executor:execute_order:18 - 订单执行：买回 1440股
+2026-03-10 10:50:59.238 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 10:50:59.239 | INFO     | __main__:trading_job:34 - [10:50] 信号: BUY_BACK | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 10:52:03.591 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:52:00
+2026-03-10 10:52:03.592 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:52:03.599 | INFO     | __main__:trading_job:34 - [10:52] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 10:53:06.807 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:53:00
+2026-03-10 10:53:06.807 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:53:06.812 | INFO     | __main__:trading_job:34 - [10:53] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 10:54:09.389 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:54:00
+2026-03-10 10:54:09.390 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:54:09.395 | INFO     | __main__:trading_job:34 - [10:54] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 10:55:12.468 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:55:00
+2026-03-10 10:55:12.469 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:55:12.472 | INFO     | __main__:trading_job:34 - [10:55] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 10:56:15.888 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:56:00
+2026-03-10 10:56:15.889 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:56:15.894 | INFO     | __main__:trading_job:34 - [10:56] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 10:57:19.665 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:57:00
+2026-03-10 10:57:19.666 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:57:19.672 | INFO     | __main__:trading_job:34 - [10:57] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 10:58:22.354 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 10:59:00
+2026-03-10 10:58:22.354 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:58:22.358 | INFO     | __main__:trading_job:34 - [10:58] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 10:59:25.529 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:00:00
+2026-03-10 10:59:25.529 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 10:59:25.534 | INFO     | __main__:trading_job:34 - [10:59] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 11:00:28.616 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:01:00
+2026-03-10 11:00:28.617 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:00:28.621 | INFO     | __main__:trading_job:34 - [11:00] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 11:01:31.456 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:02:00
+2026-03-10 11:01:31.456 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:01:31.460 | INFO     | __main__:trading_job:34 - [11:01] 信号: HOLD | 持仓: 97840 | 待回补: 2160 | 交易次数: 3
+2026-03-10 11:02:34.349 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:03:00
+2026-03-10 11:02:34.350 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:02:34.355 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1401.28 > 上轨（冷却通过）
+2026-03-10 11:02:34.355 | INFO     | position_manager:sell:26 - 执行卖出 5870股，当前持仓: 91970，待回补: 8030，交易次数: 4
+2026-03-10 11:02:34.356 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5870股
+2026-03-10 11:02:34.356 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 11:02:34.357 | INFO     | __main__:trading_job:34 - [11:02] 信号: SELL | 持仓: 91970 | 待回补: 8030 | 交易次数: 4
+2026-03-10 11:03:37.171 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:04:00
+2026-03-10 11:03:37.171 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:03:37.178 | INFO     | __main__:trading_job:34 - [11:03] 信号: HOLD | 持仓: 91970 | 待回补: 8030 | 交易次数: 4
+2026-03-10 11:04:40.151 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:05:00
+2026-03-10 11:04:40.151 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:04:40.157 | INFO     | __main__:trading_job:34 - [11:04] 信号: HOLD | 持仓: 91970 | 待回补: 8030 | 交易次数: 4
+2026-03-10 11:05:43.745 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:06:00
+2026-03-10 11:05:43.746 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:05:43.751 | INFO     | __main__:trading_job:34 - [11:05] 信号: HOLD | 持仓: 91970 | 待回补: 8030 | 交易次数: 4
+2026-03-10 11:06:46.586 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:07:00
+2026-03-10 11:06:46.586 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:06:46.590 | INFO     | __main__:trading_job:34 - [11:06] 信号: HOLD | 持仓: 91970 | 待回补: 8030 | 交易次数: 4
+2026-03-10 11:07:49.768 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:08:00
+2026-03-10 11:07:49.768 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:07:49.771 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1401.01 > 上轨（冷却通过）
+2026-03-10 11:07:49.772 | INFO     | position_manager:sell:26 - 执行卖出 5518股，当前持仓: 86452，待回补: 13548，交易次数: 5
+2026-03-10 11:07:49.772 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5518股
+2026-03-10 11:07:49.772 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 11:07:49.772 | INFO     | __main__:trading_job:34 - [11:07] 信号: SELL | 持仓: 86452 | 待回补: 13548 | 交易次数: 5
+2026-03-10 11:08:52.590 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:09:00
+2026-03-10 11:08:52.591 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:08:52.596 | INFO     | __main__:trading_job:34 - [11:08] 信号: HOLD | 持仓: 86452 | 待回补: 13548 | 交易次数: 5
+2026-03-10 11:09:55.526 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:10:00
+2026-03-10 11:09:55.526 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:09:55.532 | INFO     | __main__:trading_job:34 - [11:09] 信号: HOLD | 持仓: 86452 | 待回补: 13548 | 交易次数: 5
+2026-03-10 11:10:59.606 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:11:00
+2026-03-10 11:10:59.606 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:10:59.612 | INFO     | __main__:trading_job:34 - [11:10] 信号: HOLD | 持仓: 86452 | 待回补: 13548 | 交易次数: 5
+2026-03-10 11:12:02.898 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:12:00
+2026-03-10 11:12:02.899 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:12:02.904 | INFO     | __main__:trading_job:34 - [11:12] 信号: HOLD | 持仓: 86452 | 待回补: 13548 | 交易次数: 5
+2026-03-10 11:13:06.366 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:13:00
+2026-03-10 11:13:06.367 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:13:06.372 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1399.00 < 下轨（冷却通过）
+2026-03-10 11:13:06.373 | INFO     | position_manager:buy_back:38 - 执行买回 5419股，当前持仓: 91871，剩余待回补: 8129，交易次数: 6
+2026-03-10 11:13:06.373 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5419股
+2026-03-10 11:13:06.374 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 11:13:06.374 | INFO     | __main__:trading_job:34 - [11:13] 信号: BUY_BACK | 持仓: 91871 | 待回补: 8129 | 交易次数: 6
+2026-03-10 11:14:09.189 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:14:00
+2026-03-10 11:14:09.189 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:14:09.196 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1400.72 > 上轨（冷却通过）
+2026-03-10 11:14:09.197 | INFO     | position_manager:sell:26 - 执行卖出 5512股，当前持仓: 86359，待回补: 13641，交易次数: 7
+2026-03-10 11:14:09.197 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5512股
+2026-03-10 11:14:09.198 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 11:14:09.198 | INFO     | __main__:trading_job:34 - [11:14] 信号: SELL | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:15:11.832 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:15:00
+2026-03-10 11:15:11.832 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:15:11.840 | INFO     | __main__:trading_job:34 - [11:15] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:16:14.990 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:16:00
+2026-03-10 11:16:14.990 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:16:14.997 | INFO     | __main__:trading_job:34 - [11:16] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:17:19.628 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:17:00
+2026-03-10 11:17:19.628 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:17:19.633 | INFO     | __main__:trading_job:34 - [11:17] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:18:22.436 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:18:00
+2026-03-10 11:18:22.437 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:18:22.442 | INFO     | __main__:trading_job:34 - [11:18] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:19:25.822 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:20:00
+2026-03-10 11:19:25.822 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:19:25.829 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.22 > 上轨（冷却通过）
+2026-03-10 11:19:25.830 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 11:19:25.831 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 11:19:25.831 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 11:19:25.831 | INFO     | __main__:trading_job:34 - [11:19] 信号: SELL | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:20:29.194 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:21:00
+2026-03-10 11:20:29.195 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:20:29.199 | INFO     | __main__:trading_job:34 - [11:20] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:21:33.228 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:22:00
+2026-03-10 11:21:33.229 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:21:33.232 | INFO     | __main__:trading_job:34 - [11:21] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:22:36.154 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:23:00
+2026-03-10 11:22:36.155 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:22:36.160 | INFO     | __main__:trading_job:34 - [11:22] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:23:39.178 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:24:00
+2026-03-10 11:23:39.179 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:23:39.186 | INFO     | __main__:trading_job:34 - [11:23] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:24:42.252 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:25:00
+2026-03-10 11:24:42.252 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:24:42.260 | INFO     | __main__:trading_job:34 - [11:24] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:25:44.985 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:26:00
+2026-03-10 11:25:44.985 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:25:44.992 | INFO     | __main__:trading_job:34 - [11:25] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:26:47.747 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:27:00
+2026-03-10 11:26:47.748 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:26:47.755 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.35 > 上轨（冷却通过）
+2026-03-10 11:26:47.756 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 11:26:47.756 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 11:26:47.756 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 11:26:47.756 | INFO     | __main__:trading_job:34 - [11:26] 信号: SELL | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:27:50.950 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:28:00
+2026-03-10 11:27:50.950 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:27:50.956 | INFO     | __main__:trading_job:34 - [11:27] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:28:53.553 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:29:00
+2026-03-10 11:28:53.553 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:28:53.558 | INFO     | __main__:trading_job:34 - [11:28] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:29:56.273 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:29:56.274 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:29:56.280 | INFO     | __main__:trading_job:34 - [11:29] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:30:58.683 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:30:58.684 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:30:58.689 | INFO     | __main__:trading_job:34 - [11:30] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:32:01.632 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:32:01.633 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:32:01.636 | INFO     | __main__:trading_job:34 - [11:32] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:33:04.380 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:33:04.381 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:33:04.386 | INFO     | __main__:trading_job:34 - [11:33] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:34:07.172 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:34:07.173 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:34:07.176 | INFO     | __main__:trading_job:34 - [11:34] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:35:10.292 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:35:10.292 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:35:10.296 | INFO     | __main__:trading_job:34 - [11:35] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:36:14.676 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:36:14.678 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:36:14.682 | INFO     | __main__:trading_job:34 - [11:36] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:37:17.495 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:37:17.495 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:37:17.499 | INFO     | __main__:trading_job:34 - [11:37] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:38:20.661 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:38:20.662 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:38:20.666 | INFO     | __main__:trading_job:34 - [11:38] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:39:23.234 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:39:23.234 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:39:23.239 | INFO     | __main__:trading_job:34 - [11:39] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:40:26.293 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:40:26.294 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:40:26.297 | INFO     | __main__:trading_job:34 - [11:40] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:41:29.298 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:41:29.298 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:41:29.304 | INFO     | __main__:trading_job:34 - [11:41] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:42:32.160 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:42:32.160 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:42:32.164 | INFO     | __main__:trading_job:34 - [11:42] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:43:35.865 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:43:35.866 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:43:35.873 | INFO     | __main__:trading_job:34 - [11:43] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:44:39.559 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:44:39.560 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:44:39.565 | INFO     | __main__:trading_job:34 - [11:44] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:45:42.478 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:45:42.478 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:45:42.482 | INFO     | __main__:trading_job:34 - [11:45] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:46:45.399 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:46:45.400 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:46:45.404 | INFO     | __main__:trading_job:34 - [11:46] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:47:48.329 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:47:48.329 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:47:48.335 | INFO     | __main__:trading_job:34 - [11:47] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:48:51.177 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:48:51.178 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:48:51.183 | INFO     | __main__:trading_job:34 - [11:48] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:49:54.140 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:49:54.141 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:49:54.146 | INFO     | __main__:trading_job:34 - [11:49] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:50:57.043 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:50:57.043 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:50:57.050 | INFO     | __main__:trading_job:34 - [11:50] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:52:00.318 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:52:00.319 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:52:00.325 | INFO     | __main__:trading_job:34 - [11:52] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:53:03.362 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:53:03.363 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:53:03.369 | INFO     | __main__:trading_job:34 - [11:53] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:54:06.220 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:54:06.221 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:54:06.224 | INFO     | __main__:trading_job:34 - [11:54] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:55:09.115 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:55:09.116 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:55:09.122 | INFO     | __main__:trading_job:34 - [11:55] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:56:12.521 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:56:12.522 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:56:12.529 | INFO     | __main__:trading_job:34 - [11:56] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:57:15.417 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:57:15.418 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:57:15.422 | INFO     | __main__:trading_job:34 - [11:57] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:58:18.403 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:58:18.404 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:58:18.410 | INFO     | __main__:trading_job:34 - [11:58] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 11:59:21.366 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 11:59:21.367 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 11:59:21.372 | INFO     | __main__:trading_job:34 - [11:59] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:00:24.305 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:00:24.306 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:00:24.311 | INFO     | __main__:trading_job:34 - [12:00] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:01:27.027 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:01:27.027 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:01:27.032 | INFO     | __main__:trading_job:34 - [12:01] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:02:29.721 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:02:29.722 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:02:29.727 | INFO     | __main__:trading_job:34 - [12:02] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:03:32.482 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:03:32.482 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:03:32.487 | INFO     | __main__:trading_job:34 - [12:03] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:04:35.483 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:04:35.484 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:04:35.490 | INFO     | __main__:trading_job:34 - [12:04] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:05:38.159 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:05:38.159 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:05:38.166 | INFO     | __main__:trading_job:34 - [12:05] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:06:40.992 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:06:40.993 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:06:40.999 | INFO     | __main__:trading_job:34 - [12:06] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:07:44.037 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:07:44.038 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:07:44.043 | INFO     | __main__:trading_job:34 - [12:07] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:08:46.931 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:08:46.932 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:08:46.939 | INFO     | __main__:trading_job:34 - [12:08] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:09:49.906 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:09:49.906 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:09:49.910 | INFO     | __main__:trading_job:34 - [12:09] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:10:52.805 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:10:52.805 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:10:52.813 | INFO     | __main__:trading_job:34 - [12:10] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:11:55.613 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:11:55.614 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:11:55.619 | INFO     | __main__:trading_job:34 - [12:11] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:12:58.327 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:12:58.327 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:12:58.332 | INFO     | __main__:trading_job:34 - [12:12] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:14:01.124 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:14:01.124 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:14:01.129 | INFO     | __main__:trading_job:34 - [12:14] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:15:03.940 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:15:03.940 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:15:03.946 | INFO     | __main__:trading_job:34 - [12:15] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:16:06.808 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:16:06.808 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:16:06.815 | INFO     | __main__:trading_job:34 - [12:16] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:17:09.686 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:17:09.686 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:17:09.691 | INFO     | __main__:trading_job:34 - [12:17] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:18:12.772 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:18:12.772 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:18:12.778 | INFO     | __main__:trading_job:34 - [12:18] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:19:15.569 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:19:15.570 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:19:15.574 | INFO     | __main__:trading_job:34 - [12:19] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:20:18.460 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:20:18.460 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:20:18.464 | INFO     | __main__:trading_job:34 - [12:20] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:21:21.472 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:21:21.472 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:21:21.478 | INFO     | __main__:trading_job:34 - [12:21] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:22:24.375 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:22:24.376 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:22:24.380 | INFO     | __main__:trading_job:34 - [12:22] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:23:27.407 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:23:27.407 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:23:27.412 | INFO     | __main__:trading_job:34 - [12:23] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:24:30.678 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:24:30.678 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:24:30.682 | INFO     | __main__:trading_job:34 - [12:24] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:25:33.488 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:25:33.489 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:25:33.495 | INFO     | __main__:trading_job:34 - [12:25] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:26:36.438 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:26:36.439 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:26:36.443 | INFO     | __main__:trading_job:34 - [12:26] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:27:39.132 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:27:39.133 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:27:39.138 | INFO     | __main__:trading_job:34 - [12:27] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:28:42.175 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:28:42.175 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:28:42.179 | INFO     | __main__:trading_job:34 - [12:28] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:29:45.185 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:29:45.185 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:29:45.191 | INFO     | __main__:trading_job:34 - [12:29] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:30:47.870 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:30:47.870 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:30:47.874 | INFO     | __main__:trading_job:34 - [12:30] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:31:50.756 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:31:50.757 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:31:50.762 | INFO     | __main__:trading_job:34 - [12:31] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:32:53.728 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:32:53.728 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:32:53.735 | INFO     | __main__:trading_job:34 - [12:32] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:33:56.589 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:33:56.590 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:33:56.595 | INFO     | __main__:trading_job:34 - [12:33] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:34:59.335 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:34:59.336 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:34:59.340 | INFO     | __main__:trading_job:34 - [12:34] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:36:02.149 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:36:02.149 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:36:02.154 | INFO     | __main__:trading_job:34 - [12:36] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:37:05.258 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:37:05.258 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:37:05.263 | INFO     | __main__:trading_job:34 - [12:37] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:38:08.071 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:38:08.072 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:38:08.078 | INFO     | __main__:trading_job:34 - [12:38] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:39:11.382 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:39:11.382 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:39:11.387 | INFO     | __main__:trading_job:34 - [12:39] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:40:14.060 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:40:14.060 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:40:14.064 | INFO     | __main__:trading_job:34 - [12:40] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:41:16.873 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:41:16.874 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:41:16.878 | INFO     | __main__:trading_job:34 - [12:41] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:42:19.792 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:42:19.793 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:42:19.798 | INFO     | __main__:trading_job:34 - [12:42] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:43:22.561 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:43:22.562 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:43:22.566 | INFO     | __main__:trading_job:34 - [12:43] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:44:25.371 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:44:25.372 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:44:25.376 | INFO     | __main__:trading_job:34 - [12:44] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:45:28.406 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:45:28.407 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:45:28.412 | INFO     | __main__:trading_job:34 - [12:45] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:46:31.336 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:46:31.336 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:46:31.342 | INFO     | __main__:trading_job:34 - [12:46] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:47:34.121 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:47:34.122 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:47:34.127 | INFO     | __main__:trading_job:34 - [12:47] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:48:37.046 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:48:37.047 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:48:37.053 | INFO     | __main__:trading_job:34 - [12:48] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:49:39.871 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:49:39.872 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:49:39.878 | INFO     | __main__:trading_job:34 - [12:49] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:50:42.820 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:50:42.821 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:50:42.825 | INFO     | __main__:trading_job:34 - [12:50] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:51:45.717 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:51:45.718 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:51:45.722 | INFO     | __main__:trading_job:34 - [12:51] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:52:48.785 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:52:48.786 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:52:48.790 | INFO     | __main__:trading_job:34 - [12:52] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:53:51.666 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:53:51.667 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:53:51.672 | INFO     | __main__:trading_job:34 - [12:53] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:54:54.368 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:54:54.368 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:54:54.373 | INFO     | __main__:trading_job:34 - [12:54] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:55:57.263 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:55:57.264 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:55:57.269 | INFO     | __main__:trading_job:34 - [12:55] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:57:00.373 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:57:00.373 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:57:00.378 | INFO     | __main__:trading_job:34 - [12:57] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:58:03.470 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:58:03.471 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:58:03.478 | INFO     | __main__:trading_job:34 - [12:58] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 12:59:06.361 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 12:59:06.362 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 12:59:06.366 | INFO     | __main__:trading_job:34 - [12:59] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 13:00:09.146 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 11:30:00
+2026-03-10 13:00:09.146 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:00:09.150 | INFO     | __main__:trading_job:34 - [13:00] 信号: HOLD | 持仓: 86359 | 待回补: 13641 | 交易次数: 7
+2026-03-10 13:01:12.086 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:01:00
+2026-03-10 13:01:12.087 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:01:12.096 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1400.91 < 下轨（冷却通过）
+2026-03-10 13:01:12.096 | INFO     | position_manager:buy_back:38 - 执行买回 5456股，当前持仓: 91815，剩余待回补: 8185，交易次数: 8
+2026-03-10 13:01:12.097 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5456股
+2026-03-10 13:01:12.097 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:01:12.097 | INFO     | __main__:trading_job:34 - [13:01] 信号: BUY_BACK | 持仓: 91815 | 待回补: 8185 | 交易次数: 8
+2026-03-10 13:02:14.937 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:02:00
+2026-03-10 13:02:14.937 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:02:14.942 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.96 > 上轨（冷却通过）
+2026-03-10 13:02:14.942 | INFO     | position_manager:sell:26 - 执行卖出 5509股，当前持仓: 86306，待回补: 13694，交易次数: 9
+2026-03-10 13:02:14.943 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5509股
+2026-03-10 13:02:14.943 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:02:14.943 | INFO     | __main__:trading_job:34 - [13:02] 信号: SELL | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:03:17.860 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:03:00
+2026-03-10 13:03:17.860 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:03:17.865 | INFO     | __main__:trading_job:34 - [13:03] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:04:20.687 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:04:00
+2026-03-10 13:04:20.687 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:04:20.691 | INFO     | __main__:trading_job:34 - [13:04] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:05:23.508 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:06:00
+2026-03-10 13:05:23.509 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:05:23.513 | INFO     | __main__:trading_job:34 - [13:05] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:06:26.408 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:07:00
+2026-03-10 13:06:26.409 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:06:26.414 | INFO     | __main__:trading_job:34 - [13:06] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:07:29.122 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:08:00
+2026-03-10 13:07:29.123 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:07:29.127 | INFO     | __main__:trading_job:34 - [13:07] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:08:31.904 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:09:00
+2026-03-10 13:08:31.905 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:08:31.909 | INFO     | __main__:trading_job:34 - [13:08] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:09:34.749 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:10:00
+2026-03-10 13:09:34.749 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:09:34.754 | INFO     | __main__:trading_job:34 - [13:09] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:10:37.533 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:11:00
+2026-03-10 13:10:37.534 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:10:37.537 | INFO     | __main__:trading_job:34 - [13:10] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:11:40.314 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:12:00
+2026-03-10 13:11:40.315 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:11:40.319 | INFO     | __main__:trading_job:34 - [13:11] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:12:43.757 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:13:00
+2026-03-10 13:12:43.757 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:12:43.765 | INFO     | __main__:trading_job:34 - [13:12] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:13:46.602 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:14:00
+2026-03-10 13:13:46.602 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:13:46.607 | INFO     | __main__:trading_job:34 - [13:13] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:14:49.392 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:15:00
+2026-03-10 13:14:49.392 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:14:49.396 | INFO     | __main__:trading_job:34 - [13:14] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:15:52.372 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:16:00
+2026-03-10 13:15:52.373 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:15:52.378 | INFO     | __main__:trading_job:34 - [13:15] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:16:54.951 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:17:00
+2026-03-10 13:16:54.952 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:16:54.956 | INFO     | __main__:trading_job:34 - [13:16] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:17:57.733 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:18:00
+2026-03-10 13:17:57.734 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:17:57.739 | INFO     | __main__:trading_job:34 - [13:17] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:19:00.781 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:19:00
+2026-03-10 13:19:00.782 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:19:00.786 | INFO     | __main__:trading_job:34 - [13:19] 信号: HOLD | 持仓: 86306 | 待回补: 13694 | 交易次数: 9
+2026-03-10 13:20:03.864 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:20:00
+2026-03-10 13:20:03.865 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:20:03.874 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1402.10 < 下轨（冷却通过）
+2026-03-10 13:20:03.875 | INFO     | position_manager:buy_back:38 - 执行买回 5478股，当前持仓: 91784，剩余待回补: 8216，交易次数: 10
+2026-03-10 13:20:03.875 | INFO     | order_executor:execute_order:18 - 订单执行：买回 5478股
+2026-03-10 13:20:03.875 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:20:03.876 | INFO     | __main__:trading_job:34 - [13:20] 信号: BUY_BACK | 持仓: 91784 | 待回补: 8216 | 交易次数: 10
+2026-03-10 13:21:06.709 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:21:00
+2026-03-10 13:21:06.709 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:21:06.714 | INFO     | __main__:trading_job:34 - [13:21] 信号: HOLD | 持仓: 91784 | 待回补: 8216 | 交易次数: 10
+2026-03-10 13:22:09.497 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:22:00
+2026-03-10 13:22:09.498 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:22:09.505 | INFO     | __main__:trading_job:34 - [13:22] 信号: HOLD | 持仓: 91784 | 待回补: 8216 | 交易次数: 10
+2026-03-10 13:23:12.733 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:23:00
+2026-03-10 13:23:12.734 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:23:12.739 | INFO     | __main__:trading_job:34 - [13:23] 信号: HOLD | 持仓: 91784 | 待回补: 8216 | 交易次数: 10
+2026-03-10 13:24:15.578 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:24:00
+2026-03-10 13:24:15.578 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:24:15.583 | INFO     | __main__:trading_job:34 - [13:24] 信号: HOLD | 持仓: 91784 | 待回补: 8216 | 交易次数: 10
+2026-03-10 13:25:18.492 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:25:00
+2026-03-10 13:25:18.493 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:25:18.497 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.71 < 下轨（冷却通过）
+2026-03-10 13:25:18.498 | INFO     | position_manager:buy_back:38 - 执行买回 3286股，当前持仓: 95070，剩余待回补: 4930，交易次数: 11
+2026-03-10 13:25:18.498 | INFO     | order_executor:execute_order:18 - 订单执行：买回 3286股
+2026-03-10 13:25:18.499 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:25:18.499 | INFO     | __main__:trading_job:34 - [13:25] 信号: BUY_BACK | 持仓: 95070 | 待回补: 4930 | 交易次数: 11
+2026-03-10 13:26:21.224 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:27:00
+2026-03-10 13:26:21.225 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:26:21.229 | INFO     | __main__:trading_job:34 - [13:26] 信号: HOLD | 持仓: 95070 | 待回补: 4930 | 交易次数: 11
+2026-03-10 13:27:24.252 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:28:00
+2026-03-10 13:27:24.252 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:27:24.257 | INFO     | __main__:trading_job:34 - [13:27] 信号: HOLD | 持仓: 95070 | 待回补: 4930 | 交易次数: 11
+2026-03-10 13:28:27.190 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:29:00
+2026-03-10 13:28:27.190 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:28:27.195 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.50 > 上轨（冷却通过）
+2026-03-10 13:28:27.196 | INFO     | position_manager:sell:26 - 执行卖出 5704股，当前持仓: 89366，待回补: 10634，交易次数: 12
+2026-03-10 13:28:27.196 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5704股
+2026-03-10 13:28:27.197 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:28:27.197 | INFO     | __main__:trading_job:34 - [13:28] 信号: SELL | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:29:29.984 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:30:00
+2026-03-10 13:29:29.984 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:29:29.989 | INFO     | __main__:trading_job:34 - [13:29] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:30:32.834 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:31:00
+2026-03-10 13:30:32.834 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:30:32.839 | INFO     | __main__:trading_job:34 - [13:30] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:31:35.652 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:32:00
+2026-03-10 13:31:35.652 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:31:35.656 | INFO     | __main__:trading_job:34 - [13:31] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:32:38.512 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:33:00
+2026-03-10 13:32:38.512 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:32:38.517 | INFO     | __main__:trading_job:34 - [13:32] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:33:41.324 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:34:00
+2026-03-10 13:33:41.324 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:33:41.329 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1403.71 > 上轨（冷却通过）
+2026-03-10 13:33:41.330 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 13:33:41.330 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 13:33:41.330 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:33:41.331 | INFO     | __main__:trading_job:34 - [13:33] 信号: SELL | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:34:44.033 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:35:00
+2026-03-10 13:34:44.034 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:34:44.041 | INFO     | __main__:trading_job:34 - [13:34] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:35:47.025 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:36:00
+2026-03-10 13:35:47.025 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:35:47.029 | INFO     | __main__:trading_job:34 - [13:35] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:36:49.771 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:37:00
+2026-03-10 13:36:49.771 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:36:49.776 | INFO     | __main__:trading_job:34 - [13:36] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:37:52.486 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:38:00
+2026-03-10 13:37:52.487 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:37:52.494 | INFO     | __main__:trading_job:34 - [13:37] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:38:55.648 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:39:00
+2026-03-10 13:38:55.648 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:38:55.653 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1405.29 > 上轨（冷却通过）
+2026-03-10 13:38:55.653 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 13:38:55.654 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 13:38:55.654 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:38:55.655 | INFO     | __main__:trading_job:34 - [13:38] 信号: SELL | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:39:58.551 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:40:00
+2026-03-10 13:39:58.552 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:39:58.558 | INFO     | __main__:trading_job:34 - [13:39] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:41:01.321 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:41:00
+2026-03-10 13:41:01.322 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:41:01.325 | INFO     | __main__:trading_job:34 - [13:41] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:42:04.277 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:42:00
+2026-03-10 13:42:04.277 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:42:04.281 | INFO     | __main__:trading_job:34 - [13:42] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:43:07.091 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:43:00
+2026-03-10 13:43:07.092 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:43:07.096 | INFO     | __main__:trading_job:34 - [13:43] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:44:09.983 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:44:00
+2026-03-10 13:44:09.984 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:44:09.992 | INFO     | __main__:trading_job:34 - [13:44] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:45:12.693 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:45:00
+2026-03-10 13:45:12.693 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:45:12.697 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1405.00 > 上轨（冷却通过）
+2026-03-10 13:45:12.697 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 13:45:12.698 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 13:45:12.699 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:45:12.699 | INFO     | __main__:trading_job:34 - [13:45] 信号: SELL | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:46:15.731 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:46:00
+2026-03-10 13:46:15.732 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:46:15.735 | INFO     | __main__:trading_job:34 - [13:46] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:47:18.620 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:47:00
+2026-03-10 13:47:18.620 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:47:18.624 | INFO     | __main__:trading_job:34 - [13:47] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:48:21.432 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:48:00
+2026-03-10 13:48:21.432 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:48:21.437 | INFO     | __main__:trading_job:34 - [13:48] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:49:24.118 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:50:00
+2026-03-10 13:49:24.118 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:49:24.123 | INFO     | __main__:trading_job:34 - [13:49] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:50:27.019 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:51:00
+2026-03-10 13:50:27.019 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:50:27.023 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1404.80 > 上轨（冷却通过）
+2026-03-10 13:50:27.024 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 13:50:27.025 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 13:50:27.025 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:50:27.025 | INFO     | __main__:trading_job:34 - [13:50] 信号: SELL | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:51:29.850 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:52:00
+2026-03-10 13:51:29.851 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:51:29.856 | INFO     | __main__:trading_job:34 - [13:51] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:52:32.763 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:53:00
+2026-03-10 13:52:32.764 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:52:32.769 | INFO     | __main__:trading_job:34 - [13:52] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:53:36.865 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:54:00
+2026-03-10 13:53:36.866 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:53:36.872 | INFO     | __main__:trading_job:34 - [13:53] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:54:39.812 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:55:00
+2026-03-10 13:54:39.812 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:54:39.819 | INFO     | __main__:trading_job:34 - [13:54] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:55:42.655 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:56:00
+2026-03-10 13:55:42.656 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:55:42.661 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1405.46 > 上轨（冷却通过）
+2026-03-10 13:55:42.661 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 13:55:42.662 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 13:55:42.662 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 13:55:42.663 | INFO     | __main__:trading_job:34 - [13:55] 信号: SELL | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:56:45.343 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:57:00
+2026-03-10 13:56:45.344 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:56:45.349 | INFO     | __main__:trading_job:34 - [13:56] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:57:48.234 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:58:00
+2026-03-10 13:57:48.235 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:57:48.241 | INFO     | __main__:trading_job:34 - [13:57] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:58:51.003 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 13:59:00
+2026-03-10 13:58:51.003 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:58:51.008 | INFO     | __main__:trading_job:34 - [13:58] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 13:59:53.857 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:00:00
+2026-03-10 13:59:53.858 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 13:59:53.862 | INFO     | __main__:trading_job:34 - [13:59] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 14:00:56.703 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:01:00
+2026-03-10 14:00:56.703 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:00:56.708 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1406.50 > 上轨（冷却通过）
+2026-03-10 14:00:56.709 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 14:00:56.709 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 14:00:56.710 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:00:56.710 | INFO     | __main__:trading_job:34 - [14:00] 信号: SELL | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 14:02:05.217 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:02:00
+2026-03-10 14:02:05.217 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:02:05.221 | INFO     | __main__:trading_job:34 - [14:02] 信号: HOLD | 持仓: 89366 | 待回补: 10634 | 交易次数: 12
+2026-03-10 14:03:08.151 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:03:00
+2026-03-10 14:03:08.151 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:03:08.156 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1405.04 < 下轨（冷却通过）
+2026-03-10 14:03:08.157 | INFO     | position_manager:buy_back:38 - 执行买回 4254股，当前持仓: 93620，剩余待回补: 6380，交易次数: 13
+2026-03-10 14:03:08.157 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4254股
+2026-03-10 14:03:08.158 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:03:08.158 | INFO     | __main__:trading_job:34 - [14:03] 信号: BUY_BACK | 持仓: 93620 | 待回补: 6380 | 交易次数: 13
+2026-03-10 14:04:10.983 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:04:00
+2026-03-10 14:04:10.984 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:04:10.990 | INFO     | __main__:trading_job:34 - [14:04] 信号: HOLD | 持仓: 93620 | 待回补: 6380 | 交易次数: 13
+2026-03-10 14:05:13.865 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:05:00
+2026-03-10 14:05:13.866 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:05:13.869 | INFO     | __main__:trading_job:34 - [14:05] 信号: HOLD | 持仓: 93620 | 待回补: 6380 | 交易次数: 13
+2026-03-10 14:06:16.506 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:07:00
+2026-03-10 14:06:16.507 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:06:16.512 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1406.00 > 上轨（冷却通过）
+2026-03-10 14:06:16.512 | INFO     | position_manager:sell:26 - 执行卖出 5617股，当前持仓: 88003，待回补: 11997，交易次数: 14
+2026-03-10 14:06:16.513 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5617股
+2026-03-10 14:06:16.513 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:06:16.513 | INFO     | __main__:trading_job:34 - [14:06] 信号: SELL | 持仓: 88003 | 待回补: 11997 | 交易次数: 14
+2026-03-10 14:07:19.424 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:07:00
+2026-03-10 14:07:19.425 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:07:19.431 | INFO     | __main__:trading_job:34 - [14:07] 信号: HOLD | 持仓: 88003 | 待回补: 11997 | 交易次数: 14
+2026-03-10 14:08:22.448 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:09:00
+2026-03-10 14:08:22.448 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:08:22.454 | INFO     | __main__:trading_job:34 - [14:08] 信号: HOLD | 持仓: 88003 | 待回补: 11997 | 交易次数: 14
+2026-03-10 14:09:25.465 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:10:00
+2026-03-10 14:09:25.466 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:09:25.469 | INFO     | __main__:trading_job:34 - [14:09] 信号: HOLD | 持仓: 88003 | 待回补: 11997 | 交易次数: 14
+2026-03-10 14:10:28.411 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:10:00
+2026-03-10 14:10:28.411 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:10:28.414 | INFO     | __main__:trading_job:34 - [14:10] 信号: HOLD | 持仓: 88003 | 待回补: 11997 | 交易次数: 14
+2026-03-10 14:11:31.454 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:12:00
+2026-03-10 14:11:31.454 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:11:31.463 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1406.13 > 上轨（冷却通过）
+2026-03-10 14:11:31.464 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 14:11:31.464 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 14:11:31.464 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:11:31.465 | INFO     | __main__:trading_job:34 - [14:11] 信号: SELL | 持仓: 88003 | 待回补: 11997 | 交易次数: 14
+2026-03-10 14:12:34.220 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:13:00
+2026-03-10 14:12:34.221 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:12:34.228 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1405.22 < 下轨（冷却通过）
+2026-03-10 14:12:34.228 | INFO     | position_manager:buy_back:38 - 执行买回 4799股，当前持仓: 92802，剩余待回补: 7198，交易次数: 15
+2026-03-10 14:12:34.229 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4799股
+2026-03-10 14:12:34.229 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:12:34.229 | INFO     | __main__:trading_job:34 - [14:12] 信号: BUY_BACK | 持仓: 92802 | 待回补: 7198 | 交易次数: 15
+2026-03-10 14:13:37.431 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:14:00
+2026-03-10 14:13:37.432 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:13:37.438 | INFO     | __main__:trading_job:34 - [14:13] 信号: HOLD | 持仓: 92802 | 待回补: 7198 | 交易次数: 15
+2026-03-10 14:14:40.304 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:15:00
+2026-03-10 14:14:40.304 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:14:40.311 | INFO     | __main__:trading_job:34 - [14:14] 信号: HOLD | 持仓: 92802 | 待回补: 7198 | 交易次数: 15
+2026-03-10 14:15:43.510 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:16:00
+2026-03-10 14:15:43.511 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:15:43.522 | INFO     | __main__:trading_job:34 - [14:15] 信号: HOLD | 持仓: 92802 | 待回补: 7198 | 交易次数: 15
+2026-03-10 14:16:46.126 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:17:00
+2026-03-10 14:16:46.127 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:16:46.130 | INFO     | __main__:trading_job:34 - [14:16] 信号: HOLD | 持仓: 92802 | 待回补: 7198 | 交易次数: 15
+2026-03-10 14:17:48.959 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:18:00
+2026-03-10 14:17:48.959 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:17:48.963 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1405.35 < 下轨（冷却通过）
+2026-03-10 14:17:48.964 | INFO     | position_manager:buy_back:38 - 执行买回 2879股，当前持仓: 95681，剩余待回补: 4319，交易次数: 16
+2026-03-10 14:17:48.964 | INFO     | order_executor:execute_order:18 - 订单执行：买回 2879股
+2026-03-10 14:17:48.965 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:17:48.965 | INFO     | __main__:trading_job:34 - [14:17] 信号: BUY_BACK | 持仓: 95681 | 待回补: 4319 | 交易次数: 16
+2026-03-10 14:18:52.170 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:19:00
+2026-03-10 14:18:52.170 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:18:52.174 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1406.00 > 上轨（冷却通过）
+2026-03-10 14:18:52.175 | INFO     | position_manager:sell:26 - 执行卖出 5741股，当前持仓: 89940，待回补: 10060，交易次数: 17
+2026-03-10 14:18:52.175 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5741股
+2026-03-10 14:18:52.175 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:18:52.176 | INFO     | __main__:trading_job:34 - [14:18] 信号: SELL | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:19:55.345 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:20:00
+2026-03-10 14:19:55.346 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:19:55.352 | INFO     | __main__:trading_job:34 - [14:19] 信号: HOLD | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:20:58.079 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:21:00
+2026-03-10 14:20:58.079 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:20:58.085 | INFO     | __main__:trading_job:34 - [14:20] 信号: HOLD | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:22:02.258 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:22:00
+2026-03-10 14:22:02.259 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:22:02.265 | INFO     | __main__:trading_job:34 - [14:22] 信号: HOLD | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:23:05.179 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:23:00
+2026-03-10 14:23:05.180 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:23:05.184 | INFO     | __main__:trading_job:34 - [14:23] 信号: HOLD | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:24:08.020 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:24:00
+2026-03-10 14:24:08.021 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:24:08.023 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1406.22 > 上轨（冷却通过）
+2026-03-10 14:24:08.024 | WARNING  | position_manager:sell:21 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-10 14:24:08.024 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-10 14:24:08.025 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:24:08.025 | INFO     | __main__:trading_job:34 - [14:24] 信号: SELL | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:25:10.766 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:25:00
+2026-03-10 14:25:10.766 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:25:10.774 | INFO     | __main__:trading_job:34 - [14:25] 信号: HOLD | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:26:13.708 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:26:00
+2026-03-10 14:26:13.708 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:26:13.715 | INFO     | __main__:trading_job:34 - [14:26] 信号: HOLD | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:27:16.746 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:27:00
+2026-03-10 14:27:16.747 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:27:16.752 | INFO     | __main__:trading_job:34 - [14:27] 信号: HOLD | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:28:19.430 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:28:00
+2026-03-10 14:28:19.430 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:28:19.437 | INFO     | __main__:trading_job:34 - [14:28] 信号: HOLD | 持仓: 89940 | 待回补: 10060 | 交易次数: 17
+2026-03-10 14:29:22.394 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 14:30:00
+2026-03-10 14:29:22.395 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 14:29:22.400 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1404.90 < 下轨（冷却通过）
+2026-03-10 14:29:22.401 | INFO     | position_manager:buy_back:38 - 执行买回 4024股，当前持仓: 93964，剩余待回补: 6036，交易次数: 18
+2026-03-10 14:29:22.401 | INFO     | order_executor:execute_order:18 - 订单执行：买回 4024股
+2026-03-10 14:29:22.401 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 14:29:22.402 | INFO     | __main__:trading_job:34 - [14:29] 信号: BUY_BACK | 持仓: 93964 | 待回补: 6036 | 交易次数: 18
+2026-03-10 16:13:56.149 | ERROR    | data_module:get_latest_minute_data:32 - 数据获取失败: Response ended prematurely（网络波动常见，可重试）
+2026-03-10 16:13:57.213 | WARNING  | __main__:force_buyback_job:38 - === 到达14:57，触发强制100%买回（持仓不变原则） ===
+2026-03-10 16:13:57.214 | WARNING  | position_manager:force_buy_back_all:44 - 【强制回补】6036股全部买回，净持仓恢复至 100000股
+2026-03-10 16:13:57.215 | INFO     | __main__:force_buyback_job:40 - === 当日交易结束，净持仓已恢复初始值 ===
+2026-03-10 16:15:00.333 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:15:00.334 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:15:00.341 | INFO     | __main__:trading_job:34 - [16:15] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:16:04.038 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:16:04.038 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:16:04.042 | INFO     | __main__:trading_job:34 - [16:16] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:17:08.299 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:17:08.300 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:17:08.308 | INFO     | __main__:trading_job:34 - [16:17] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:18:12.061 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:18:12.061 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:18:12.070 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 16:18:12.071 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 16:18:12.071 | INFO     | __main__:trading_job:34 - [16:18] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:19:15.520 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:19:15.521 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:19:15.524 | INFO     | __main__:trading_job:34 - [16:19] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:20:18.449 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:20:18.450 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:20:18.455 | INFO     | __main__:trading_job:34 - [16:20] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:21:22.415 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:21:22.416 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:21:22.421 | INFO     | __main__:trading_job:34 - [16:21] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:22:25.636 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:22:25.637 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:22:25.645 | INFO     | __main__:trading_job:34 - [16:22] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:23:28.961 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:23:28.961 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:23:28.968 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 16:23:28.969 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 16:23:28.969 | INFO     | __main__:trading_job:34 - [16:23] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:24:32.762 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:24:32.762 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:24:32.769 | INFO     | __main__:trading_job:34 - [16:24] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:25:36.748 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:25:36.749 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:25:36.757 | INFO     | __main__:trading_job:34 - [16:25] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:26:40.214 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:26:40.214 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:26:40.218 | INFO     | __main__:trading_job:34 - [16:26] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:27:43.138 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:27:43.138 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:27:43.142 | INFO     | __main__:trading_job:34 - [16:27] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:28:47.042 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:28:47.043 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:28:47.048 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 16:28:47.048 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 16:28:47.049 | INFO     | __main__:trading_job:34 - [16:28] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:29:51.440 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:29:51.441 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:29:51.443 | INFO     | __main__:trading_job:34 - [16:29] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:30:53.915 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:30:53.916 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:30:53.921 | INFO     | __main__:trading_job:34 - [16:30] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:31:58.553 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:31:58.553 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:31:58.560 | INFO     | __main__:trading_job:34 - [16:31] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:33:05.101 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:33:05.102 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:33:05.112 | INFO     | __main__:trading_job:34 - [16:33] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:34:12.029 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:34:12.030 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:34:12.043 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 16:34:12.044 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 16:34:12.045 | INFO     | __main__:trading_job:34 - [16:34] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:35:18.105 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:35:18.106 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:35:18.118 | INFO     | __main__:trading_job:34 - [16:35] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:36:25.552 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:36:25.553 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:36:25.563 | INFO     | __main__:trading_job:34 - [16:36] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:37:32.118 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:37:32.119 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:37:32.134 | INFO     | __main__:trading_job:34 - [16:37] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:38:37.807 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:38:37.812 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:38:37.819 | INFO     | __main__:trading_job:34 - [16:38] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:39:43.850 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:39:43.852 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:39:43.888 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 16:39:43.894 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 16:39:43.895 | INFO     | __main__:trading_job:34 - [16:39] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:40:50.080 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:40:50.081 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:40:50.088 | INFO     | __main__:trading_job:34 - [16:40] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:41:55.878 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:41:55.878 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:41:55.884 | INFO     | __main__:trading_job:34 - [16:41] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:43:02.028 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:43:02.029 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:43:02.040 | INFO     | __main__:trading_job:34 - [16:43] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:44:11.624 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:44:11.624 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:44:11.633 | INFO     | __main__:trading_job:34 - [16:44] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:45:22.909 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:45:22.910 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:45:22.938 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 16:45:22.942 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 16:45:22.947 | INFO     | __main__:trading_job:34 - [16:45] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:46:33.012 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:46:33.013 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:46:33.025 | INFO     | __main__:trading_job:34 - [16:46] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:47:43.244 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:47:43.244 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:47:43.254 | INFO     | __main__:trading_job:34 - [16:47] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:48:55.868 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:48:55.869 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:48:55.879 | INFO     | __main__:trading_job:34 - [16:48] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:50:07.007 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:50:07.008 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:50:07.020 | INFO     | __main__:trading_job:34 - [16:50] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:51:18.031 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:51:18.032 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:51:18.039 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 16:51:18.040 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 16:51:18.041 | INFO     | __main__:trading_job:34 - [16:51] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:52:29.118 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:52:29.137 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:52:29.178 | INFO     | __main__:trading_job:34 - [16:52] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:53:40.666 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:53:40.667 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:53:40.677 | INFO     | __main__:trading_job:34 - [16:53] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:54:51.290 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:54:51.292 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:54:51.320 | INFO     | __main__:trading_job:34 - [16:54] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:56:01.596 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:56:01.597 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:56:01.643 | INFO     | __main__:trading_job:34 - [16:56] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:57:12.013 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:57:12.017 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:57:12.031 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 16:57:12.032 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 16:57:12.033 | INFO     | __main__:trading_job:34 - [16:57] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:58:22.304 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:58:22.305 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:58:22.316 | INFO     | __main__:trading_job:34 - [16:58] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 16:59:33.274 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 16:59:33.290 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 16:59:33.314 | INFO     | __main__:trading_job:34 - [16:59] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:00:43.779 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:00:43.780 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:00:43.812 | INFO     | __main__:trading_job:34 - [17:00] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:01:54.911 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:01:54.912 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:01:54.926 | INFO     | __main__:trading_job:34 - [17:01] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:03:05.478 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:03:05.479 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:03:05.488 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 17:03:05.489 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 17:03:05.489 | INFO     | __main__:trading_job:34 - [17:03] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:04:16.266 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:04:16.276 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:04:16.304 | INFO     | __main__:trading_job:34 - [17:04] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:05:26.788 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:05:26.789 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:05:26.806 | INFO     | __main__:trading_job:34 - [17:05] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:06:37.941 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:06:37.943 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:06:38.013 | INFO     | __main__:trading_job:34 - [17:06] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:07:48.154 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:07:48.155 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:07:48.164 | INFO     | __main__:trading_job:34 - [17:07] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:08:59.261 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:08:59.262 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:08:59.273 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 17:08:59.274 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 17:08:59.275 | INFO     | __main__:trading_job:34 - [17:08] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:10:09.464 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:10:09.465 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:10:09.475 | INFO     | __main__:trading_job:34 - [17:10] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:11:21.629 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:11:21.630 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:11:21.676 | INFO     | __main__:trading_job:34 - [17:11] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:12:32.564 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:12:32.565 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:12:32.577 | INFO     | __main__:trading_job:34 - [17:12] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:13:43.033 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:13:43.034 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:13:43.042 | INFO     | __main__:trading_job:34 - [17:13] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:14:55.553 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:14:55.554 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:14:55.617 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 17:14:55.638 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 17:14:55.649 | INFO     | __main__:trading_job:34 - [17:14] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:16:07.034 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:16:07.035 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:16:07.055 | INFO     | __main__:trading_job:34 - [17:16] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:17:13.998 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:17:14.002 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:17:14.010 | INFO     | __main__:trading_job:34 - [17:17] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:18:21.130 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:18:21.144 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:18:21.159 | INFO     | __main__:trading_job:34 - [17:18] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:19:28.547 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:19:28.548 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:19:28.593 | INFO     | __main__:trading_job:34 - [17:19] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:20:36.196 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:20:36.200 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:20:36.212 | INFO     | signal_module:generate_signal:33 - 【买回信号】价格 1401.88 < 下轨（冷却通过）
+2026-03-10 17:20:36.223 | INFO     | risk_manager:check_risk:10 - 风控检查通过（单笔≤8%、回撤≤0.5%、VaR≤0.3%）
+2026-03-10 17:20:36.233 | INFO     | __main__:trading_job:34 - [17:20] 信号: BUY_BACK | 持仓: 100000 | 待回补: 0 | 交易次数: 18
+2026-03-10 17:21:48.052 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-10 15:00:00
+2026-03-10 17:21:48.053 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-10 17:21:48.068 | INFO     | __main__:trading_job:34 - [17:21] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 18

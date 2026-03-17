@@ -1,0 +1,65 @@
+2026-03-17 11:25:53.332 | INFO     | __main__:__init__:14 - === A股日内波动捕捉框架 V1.0-P&L版启动 ===
+2026-03-17 11:25:53.336 | INFO     | data_module:__init__:9 - 数据模块初始化，目标股票: sh600519
+2026-03-17 11:25:53.336 | INFO     | position_manager:__init__:12 - 仓位管理器初始化（P&L版），初始持仓: 100000股
+2026-03-17 11:25:53.337 | INFO     | signal_module:__init__:7 - 信号模块初始化 - 布林带(20,2) 高抛低吸（修复版+冷却机制）
+2026-03-17 11:25:53.337 | INFO     | risk_manager:__init__:6 - 风险管理器初始化，日内最大回撤限 0.5%
+2026-03-17 11:25:53.338 | INFO     | __main__:__init__:21 - 目标股票: sh600519，初始持仓: 100000股
+2026-03-17 11:25:53.339 | INFO     | __main__:<module>:64 - 框架实时调度已启动（交易时间严格限定9:30-14:57 + P&L计算）
+2026-03-17 11:25:53.339 | INFO     | __main__:<module>:65 - 按 Ctrl+C 退出。
+2026-03-17 11:26:56.968 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:27:00
+2026-03-17 11:26:56.968 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:26:56.976 | INFO     | __main__:trading_job:44 - [11:26] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-17 11:27:59.919 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:28:00
+2026-03-17 11:27:59.920 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:27:59.928 | INFO     | __main__:trading_job:44 - [11:27] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-17 11:29:03.062 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:29:00
+2026-03-17 11:29:03.063 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:29:03.073 | INFO     | __main__:trading_job:44 - [11:28] 信号: HOLD | 持仓: 100000 | 待回补: 0 | 交易次数: 0
+2026-03-17 11:30:05.771 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:30:05.771 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:30:05.777 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1485.60 > 上轨（冷却通过）
+2026-03-17 11:30:05.777 | INFO     | position_manager:sell:34 - 执行卖出 6000股 @ 1485.60，收入 +8913600.00元
+2026-03-17 11:30:05.778 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 6000股
+2026-03-17 11:30:05.778 | INFO     | __main__:trading_job:44 - [11:30] 信号: SELL | 持仓: 94000 | 待回补: 6000 | 交易次数: 1
+2026-03-17 11:31:09.091 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:31:09.092 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:31:09.094 | INFO     | __main__:trading_job:44 - [11:31] 信号: HOLD | 持仓: 94000 | 待回补: 6000 | 交易次数: 1
+2026-03-17 11:32:11.880 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:32:11.881 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:32:11.891 | INFO     | __main__:trading_job:44 - [11:32] 信号: HOLD | 持仓: 94000 | 待回补: 6000 | 交易次数: 1
+2026-03-17 11:33:14.770 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:33:14.771 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:33:14.777 | INFO     | __main__:trading_job:44 - [11:33] 信号: HOLD | 持仓: 94000 | 待回补: 6000 | 交易次数: 1
+2026-03-17 11:34:17.379 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:34:17.380 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:34:17.385 | INFO     | __main__:trading_job:44 - [11:34] 信号: HOLD | 持仓: 94000 | 待回补: 6000 | 交易次数: 1
+2026-03-17 11:35:19.347 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:35:19.349 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:35:19.351 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1485.60 > 上轨（冷却通过）
+2026-03-17 11:35:19.351 | INFO     | position_manager:sell:34 - 执行卖出 5640股 @ 1485.60，收入 +8378784.00元
+2026-03-17 11:35:19.351 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 5640股
+2026-03-17 11:35:19.351 | INFO     | __main__:trading_job:44 - [11:35] 信号: SELL | 持仓: 88360 | 待回补: 11640 | 交易次数: 2
+2026-03-17 11:36:22.081 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:36:22.082 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:36:22.087 | INFO     | __main__:trading_job:44 - [11:36] 信号: HOLD | 持仓: 88360 | 待回补: 11640 | 交易次数: 2
+2026-03-17 11:37:24.974 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:37:24.975 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:37:24.981 | INFO     | __main__:trading_job:44 - [11:37] 信号: HOLD | 持仓: 88360 | 待回补: 11640 | 交易次数: 2
+2026-03-17 11:38:28.099 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:38:28.099 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:38:28.108 | INFO     | __main__:trading_job:44 - [11:38] 信号: HOLD | 持仓: 88360 | 待回补: 11640 | 交易次数: 2
+2026-03-17 11:39:31.157 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:39:31.158 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:39:31.164 | INFO     | __main__:trading_job:44 - [11:39] 信号: HOLD | 持仓: 88360 | 待回补: 11640 | 交易次数: 2
+2026-03-17 11:40:33.678 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:40:33.679 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:40:33.685 | INFO     | signal_module:generate_signal:28 - 【卖出信号】价格 1485.60 > 上轨（冷却通过）
+2026-03-17 11:40:33.686 | WARNING  | position_manager:sell:23 - 【持仓保护触发】拟卖出后低于85%，拒绝本次卖出
+2026-03-17 11:40:33.686 | INFO     | order_executor:execute_order:12 - 订单执行：卖出 0股
+2026-03-17 11:40:33.686 | INFO     | __main__:trading_job:44 - [11:40] 信号: SELL | 持仓: 88360 | 待回补: 11640 | 交易次数: 2
+2026-03-17 11:41:36.731 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:41:36.732 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:41:36.737 | INFO     | __main__:trading_job:44 - [11:41] 信号: HOLD | 持仓: 88360 | 待回补: 11640 | 交易次数: 2
+2026-03-17 11:42:39.507 | INFO     | data_module:get_latest_minute_data:25 - 成功获取 100 条1分钟数据，最新时间: 2026-03-17 11:30:00
+2026-03-17 11:42:39.507 | INFO     | data_module:get_latest_minute_data:26 - 数据类型清洗完成（已转为float，避免numpy类型错误）
+2026-03-17 11:42:39.511 | INFO     | __main__:trading_job:44 - [11:42] 信号: HOLD | 持仓: 88360 | 待回补: 11640 | 交易次数: 2
